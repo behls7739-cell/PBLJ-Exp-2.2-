@@ -1,0 +1,118 @@
+import java.util.*;
+import java.util.stream.*;
+
+class Employee {
+    String name;
+    int age;
+    double salary;
+
+    Employee(String name, int age, double salary) {
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+    }
+
+    public String toString() {
+        return "Employee{name='" + name + "', age=" + age + ", salary=" + salary + "}";
+    }
+}
+
+class Student {
+    String name;
+    int grade;
+
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public String toString() {
+        return "Student{name='" + name + "', grade=" + grade + "}";
+    }
+}
+
+class Product {
+    String name;
+    String category;
+    double price;
+
+    Product(String name, String category, double price) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+    }
+
+    public String toString() {
+        return "Product{name='" + name + "', category='" + category + "', price=" + price + "}";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Part a: Sorting Employee Objects Using Lambda Expressions
+        List<Employee> employees = Arrays.asList(
+            new Employee("Alice", 30, 70000),
+            new Employee("Bob", 25, 50000),
+            new Employee("Charlie", 35, 80000)
+        );
+
+        System.out.println("=== Employees sorted by age ===");
+        employees.sort((e1, e2) -> Integer.compare(e1.age, e2.age));
+        employees.forEach(System.out::println);
+
+        System.out.println();
+
+        // Part b: Filtering and Sorting Students Using Streams
+        List<Student> students = Arrays.asList(
+            new Student("John", 85),
+            new Student("Jane", 65),
+            new Student("Mike", 90),
+            new Student("Sara", 75)
+        );
+
+        System.out.println("=== Students with grade > 70 sorted by name ===");
+        List<Student> filteredSortedStudents = students.stream()
+            .filter(s -> s.grade > 70)
+            .sorted(Comparator.comparing(s -> s.name))
+            .collect(Collectors.toList());
+
+        filteredSortedStudents.forEach(System.out::println);
+
+        System.out.println();
+
+        // Part c: Stream Operations on Product Dataset
+        List<Product> products = Arrays.asList(
+            new Product("Laptop", "Electronics", 1200),
+            new Product("Phone", "Electronics", 800),
+            new Product("Shirt", "Clothing", 50),
+            new Product("Pants", "Clothing", 60),
+            new Product("Watch", "Accessories", 150)
+        );
+
+        System.out.println("=== Product names in Electronics category ===");
+        List<String> electronicsNames = products.stream()
+            .filter(p -> p.category.equals("Electronics"))
+            .map(p -> p.name)
+            .collect(Collectors.toList());
+        System.out.println(electronicsNames);
+
+        System.out.println();
+
+        System.out.println("=== Product count by category ===");
+        Map<String, Long> productCountByCategory = products.stream()
+            .collect(Collectors.groupingBy(p -> p.category, Collectors.counting()));
+        productCountByCategory.forEach((category, count) -> 
+            System.out.println(category + ": " + count)
+        );
+
+        System.out.println();
+
+        System.out.println("=== Average price of products ===");
+        OptionalDouble averagePrice = products.stream()
+            .mapToDouble(p -> p.price)
+            .average();
+
+        averagePrice.ifPresent(avg -> System.out.println("Average Price: $" + avg));
+    }
+}
